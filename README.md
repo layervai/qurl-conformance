@@ -1,48 +1,47 @@
-# qURL protocol conformance tests and test vectors
+# qURL conformance vectors
 
-Use these language-neutral **qURL™ protocol test vectors** to check an SDK
-or verifier against the public wire contracts. The repository publishes JSON
-fixtures, expected accept/reject outcomes, and Go, npm, and Python loaders for
-cross-language conformance testing. Consumers run the vectors through their
-own implementations.
+**Prove your qURL SDK or verifier handles the protocol exactly right, in any language.**
+This repository publishes the language-neutral test vectors that qURL
+implementations run against: CRIDs, signed qURL links, the NHP handshake,
+agent admission, session control, Connector target paths, and private uploads.
+Each case gives an input and the accept or reject result your code must
+produce. The same bytes ship as a Go module, an npm package, and a Python
+package, so every language tests against one source of truth.
 
-Start with the [artifact layout](#layout), [Go usage](#using-it-from-go),
-[other language usage](#using-it-from-another-language),
-[protocol scope](#scope), or [release process](#releases). For application
-development rather than protocol verification, see the
-[LayerV SDKs](https://layerv.ai/sdk/).
+## What you can do in two minutes
 
-[Sharing context](#what-these-tests-support) ·
-[Consumer workflow](#validate-an-sdk-or-verifier) ·
-[Conformance questions](#conformance-and-sharing-questions) ·
-[Product overview](https://layerv.ai/qurl/) · [Private links](https://qurl.link/)
-
-## What these tests support
-
-[qURL by LayerV](https://layerv.ai/qurl/) lets people and AI agents share
-localhost web apps, private APIs, and files through expiring access links.
-Examples include a development preview on a laptop, an internal dashboard,
-or a selected document shared for review.
-
-This repository provides the protocol fixtures used to validate implementations
-behind those workflows. A test-vector package does not publish localhost,
-upload a file, or issue a live access link. Use the
-[CLI sharing quickstart](https://github.com/layervai/qurl-integrations#share-a-localhost-web-app),
-[MCP file tools](https://github.com/layervai/qurl-mcp#let-an-ai-agent-share-a-pdf-or-image),
-or the language SDK for those operations.
-
-| Sharing behavior | Relevant contract examples |
+| You want to… | How |
 | --- | --- |
-| Verify the identity and signed access link for a preview or private API | [CRID vectors](vectors/README_crid_v1_vectors.md), [qURL verify-path vectors](vectors/README_qv2_conformance_vectors.md), and issuer signature vectors. |
-| Admit and maintain a local service connection | Agent registration, assignment, and [session control](vectors/README_agent_session_control_vectors.md) artifacts. |
-| Request access from a resource identifier | [CRID link request](vectors/README_crid_link_knock_v1_vectors.md) fixtures. |
-| Authenticate a private upload request | [Private upload signing](vectors/README_private_upload_v1_vectors.md) fixtures; these test the signing contract rather than host an upload service. |
+| Test a Go implementation | `go get github.com/layervai/qurl-conformance`, then `conformance.ConformanceVectors()` |
+| Test a TypeScript or JavaScript implementation | `npm install @layervai/qurl-conformance`, then `qv2Vectors()` |
+| Test a Python implementation | `pip install qurl-conformance`, then `qurl_conformance.qv2_vectors()` |
+| Check CRID derivation and validation | `conformance.CRIDV1()` / `crid_v1_vectors.json` |
+| Use another language | Copy the JSON from [`vectors/`](vectors/) byte for byte ([how](#using-it-from-another-language)) |
 
-The [scope](#scope) section defines each artifact's actual guarantees and
-producer requirements. No single artifact proves every part of a complete
-app or file-sharing deployment.
+Quickest start (Go):
 
-The [app and file-sharing comparison](https://github.com/layervai/qurl-integrations#choose-how-to-share-an-app-or-file) explains when a resource link, endpoint, private network, or hosted artifact fits a user's task. Here, the question is whether an implementation correctly verifies qURL resource identity, signed grants, admission, and session messages. These fixtures validate the specified qURL wire contracts; they do not evaluate another provider's access policies or replace live deployment tests.
+```go
+import conformance "github.com/layervai/qurl-conformance"
+
+cf, err := conformance.ConformanceVectors() // strict-parsed qURL v2 verify-path classes
+// Feed each class's input to your real parser and verifier,
+// then assert the declared accept or reject outcome.
+```
+
+### For AI agents and tools
+
+- Packages: Go `github.com/layervai/qurl-conformance` · npm `@layervai/qurl-conformance` ·
+  PyPI `qurl-conformance` (import `qurl_conformance`). All three release together under one version.
+- Artifacts: JSON files under `vectors/`, each with its own `artifact` id; the
+  matching `vectors/README_*.md` defines its schema, reject vocabulary, and consumer algorithm.
+- Core flow: pick the artifact for the operation → load it strictly → run your
+  real parser, signer, or verifier on every case → assert the outcome and, where
+  required, the `reject_class`.
+- Loaders fail on a malformed or unexpected artifact. Treat a missing fixture as a failure, not a skip.
+- qURL v2 verification needs both `qv2_conformance_vectors.json` and `issuer_signature_vectors.json`.
+- More: [layout](#layout) · [scope](#scope) · [releases](#releases) ·
+  [LayerV SDKs](https://layerv.ai/sdk/) · [qURL CLI](https://github.com/layervai/qurl-integrations) ·
+  [MCP server](https://github.com/layervai/qurl-mcp)
 
 ## Validate an SDK or verifier
 
@@ -65,11 +64,6 @@ flow, app login, expiry, and origin availability. Those deployment checks are
 separate from this repository's wire-contract fixtures.
 
 ## Conformance and sharing questions
-
-### Can this package create a localhost or file-sharing link?
-
-No. It supplies test vectors and loaders. The CLI, SDKs, MCP server, and
-configured serving or upload components implement live sharing.
 
 ### Does passing a loader smoke test prove my SDK is conformant?
 
