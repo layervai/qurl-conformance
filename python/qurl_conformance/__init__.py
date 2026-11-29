@@ -85,3 +85,8 @@ def target_path_v1_vectors():
 def private_upload_v1_vectors():
     """Return the parsed private_upload_v1_vectors.json."""
     return _load("private_upload_v1_vectors.json")
+
+
+def short_link_v1_vectors():
+    """Return the parsed short_link_v1_vectors.json."""
+    return _load("short_link_v1_vectors.json")

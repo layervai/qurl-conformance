@@ -21,4 +21,5 @@ module.exports = {
   cridLinkKnockV1Vectors: () => load("crid_link_knock_v1_vectors.json"),
   targetPathV1Vectors: () => load("target_path_v1_vectors.json"),
   privateUploadV1Vectors: () => load("private_upload_v1_vectors.json"),
+  shortLinkV1Vectors: () => load("short_link_v1_vectors.json"),
 };
