@@ -54,7 +54,7 @@
     },
     {
       "name": "noncanonical_bits",
-      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxB",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxd",
       "expect": "reject",
       "reject_class": "format"
     },
@@ -133,6 +133,12 @@
     {
       "name": "port",
       "short_link": "https://qurl.link:443/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "embedded_newline",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU\n0PbI8T9dq9aHyHfUhrakMxc",
       "expect": "reject",
       "reject_class": "format"
     }

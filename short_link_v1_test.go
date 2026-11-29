@@ -46,6 +46,8 @@ func TestShortLinkV1ParserFailsClosed(t *testing.T) {
 		{`"encoding": "base64url_unpadded"`, `"encoding": "base64"`},
 		{`"domain_separation_prefix": "NHP-QURL-SHORT-V1"`, `"domain_separation_prefix": "other"`},
 		{`"expect": "reject"`, `"expect": "accept"`},
+		{`"short_link_length": 65`, `"short_link_length": 64`},
+		{`"fingerprint": "g`, `"fingerprint": "h`},
 		{`"artifact":`, `"unknown":`},
 	} {
 		body := bytes.Replace(ShortLinkV1Vectors(), []byte(mutation.old), []byte(mutation.new), 1)

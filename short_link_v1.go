@@ -49,6 +49,7 @@ type ShortLinkV1FormatReject struct {
 	RejectClass string `json:"reject_class"`
 }
 
+// Re-encoding also rejects CR/LF ignored by Go's strict Base64 decoder.
 func shortLinkV1Format(link string) bool {
 	id, ok := strings.CutPrefix(link, "https://qurl.link/#s1.")
 	raw, err := base64.RawURLEncoding.Strict().DecodeString(id)
