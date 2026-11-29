@@ -12,7 +12,8 @@ the resource; permission to enter is granted separately.
 **Build against the qURL wire contracts, in any language.**
 This repository publishes the language-neutral test vectors that qURL
 implementations run against: CRIDs, signed qURL links, the NHP handshake,
-agent admission, session control, Connector target paths, and private uploads.
+agent admission, session control, Connector target paths, private uploads,
+and short-link commitments.
 Each case gives an input and the accept or reject result your code must
 produce. The same bytes ship as a Go module, an npm package, and a Python
 package, so every language tests against one source of truth.
@@ -22,8 +23,8 @@ package, so every language tests against one source of truth.
 | You want to… | How |
 | --- | --- |
 | Test a Go implementation | `go get github.com/layervai/qurl-conformance`, then `conformance.ConformanceVectors()` |
-| Test a TypeScript or JavaScript implementation | `npm install @layervai/qurl-conformance`, then `qv2Vectors()`; [strict parsing requirements](#using-it-from-another-language) |
-| Test a Python implementation | `pip install qurl-conformance`, then `qurl_conformance.qv2_vectors()`; [strict parsing requirements](#using-it-from-another-language) |
+| Test a TypeScript or JavaScript implementation | `npm install @layervai/qurl-conformance`; strictly parse the shipped `vectors/*.json` bytes ([requirements](#using-it-from-another-language)) |
+| Test a Python implementation | `pip install qurl-conformance`; strictly parse the shipped `qurl_conformance/_data/*.json` bytes ([requirements](#using-it-from-another-language)) |
 | Check CRID derivation and validation | [CRID v1 vectors and consumer contract](vectors/README_crid_v1_vectors.md) |
 | Use another language | Copy the JSON from [`vectors/`](vectors/) byte for byte ([how](#using-it-from-another-language)) |
 
@@ -46,7 +47,7 @@ cf, err := conformance.ConformanceVectors() // strict-parsed qURL v2 verify-path
 - Core flow: pick the artifact for the operation → load it strictly → run your
   real parser, signer, or verifier on every case → assert the outcome and, where
   required, the `reject_class`.
-- Go loaders strictly validate their artifacts. npm and Python accessors return parsed JSON; consumers must enforce strict parsing and the artifact contract. Treat a missing fixture as a failure, not a skip.
+- Go loaders strictly validate their artifacts. npm and Python accessors return parsed JSON for inspection; strict consumers must read the shipped JSON bytes to reject duplicate keys, preserve large integers, and enforce the artifact contract. Treat a missing fixture as a failure, not a skip.
 - qURL v2 verification needs both `qv2_conformance_vectors.json` and `issuer_signature_vectors.json`.
 - More: [layout](#layout) · [scope](#scope) · [releases](#releases) ·
   [LayerV SDKs](https://layerv.ai/sdk/) · [qURL CLI](https://github.com/layervai/qurl-integrations) ·
