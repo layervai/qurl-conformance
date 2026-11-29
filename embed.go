@@ -25,6 +25,7 @@ const (
 	cridV1Name                  = "vectors/crid_v1_vectors.json"
 	cridLinkKnockV1Name         = "vectors/crid_link_knock_v1_vectors.json"
 	targetPathV1Name            = "vectors/target_path_v1_vectors.json"
+	shortLinkV1Name             = "vectors/short_link_v1_vectors.json"
 	privateUploadV1Name         = "vectors/private_upload_v1_vectors.json"
 )
 
@@ -254,5 +255,12 @@ func PrivateUploadV1() (*PrivateUploadV1File, error) {
 	return ParsePrivateUploadV1File(PrivateUploadV1Vectors())
 }
 
-// ShortLinkV1Vectors returns exact-URL commitment and rejection vectors.
-func ShortLinkV1Vectors() []byte { return mustReadVector("vectors/short_link_v1_vectors.json") }
+// ShortLinkV1Vectors returns short-link v1 (s1.) SHA-256 commitment vectors.
+func ShortLinkV1Vectors() []byte {
+	return mustReadVector(shortLinkV1Name)
+}
+
+// ShortLinkV1 strictly parses and verifies the short-link commitment artifact.
+func ShortLinkV1() (*ShortLinkV1File, error) {
+	return ParseShortLinkV1File(ShortLinkV1Vectors())
+}

@@ -1,4 +1,5 @@
 {
+  "artifact": "qurl-short-link-v1-vectors",
   "schema_version": 1,
   "domain_separation_prefix": "NHP-QURL-SHORT-V1",
   "separator_byte": 0,
@@ -27,31 +28,113 @@
       "name": "changed_original",
       "fingerprint": "gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
       "original_link": "https://qurl.link/#qv2t1.3.1.1.eyJ2IjoyLCJpc3MiOiJxdXJsLXNlcnZpY2UiLCJraWQiOiJxdXJsLWlzc3Vlci12ZWN0b3Ita2V5LWRvLW5vdC10cnVzdCIsImlhdCI6MTc4MTkxMDAwMCwibmJmIjoxNzgxOTEwMDAwLCJleHAiOjE3ODE5MTAzMDAsImp0aSI6InF1cmxfMDFKVkVDVE9SRklYVFVSRTAwMDAiLCJjZWxsX3B1YmxpY19rZXlfYjY0Ijoi.UkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUSIsImNlbGxfaWQiOiJ2ZWN0b3ItY2VsbCIsInJlbGF5X3VybCI6Imh0dHBzOi8vcmVsYXkuZXhhbXBsZS5jb20iLCJyZXNvdXJjZV9wdWJsaWNfa2V5X2I2NCI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU90cXhYV1ls.YV9GYzF4WURXejhFRkVUbEV2N1IzV1RVdW5WWmZTRGpadkZVYlN5UXFENjZ1Z0ZaVUpubDhfLTcwemhNZEpUZVoxbjkxZVplLXVuTVp3IiwicXVybF91c2VyX3B1YmxpY19rZXlfYjY0IjoiVjl0TE5aOGpybDRVYms0bEVnVm5CSElsQmpTTUZRd1VkVDBNa3owRTFDRSJ9.eyJxdXJsX3VzZXJfcHJpdmF0ZV9rZXlfYjY0IjoiQ0FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNVayJ9.371yUGZZJ-6pFSpKxK29GWGpsT299PtAt8P0Khp7qvgXSsTlM4w6yhOnDp2o4brzBIw0nrthRRTmfmMIhGrDMQx",
-      "expect": "reject"
+      "expect": "reject",
+      "reject_class": "commitment_mismatch"
     },
     {
       "name": "changed_origin",
       "fingerprint": "gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
       "original_link": "https://other.example.test/#qv2t1.3.1.1.eyJ2IjoyLCJpc3MiOiJxdXJsLXNlcnZpY2UiLCJraWQiOiJxdXJsLWlzc3Vlci12ZWN0b3Ita2V5LWRvLW5vdC10cnVzdCIsImlhdCI6MTc4MTkxMDAwMCwibmJmIjoxNzgxOTEwMDAwLCJleHAiOjE3ODE5MTAzMDAsImp0aSI6InF1cmxfMDFKVkVDVE9SRklYVFVSRTAwMDAiLCJjZWxsX3B1YmxpY19rZXlfYjY0Ijoi.UkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUSIsImNlbGxfaWQiOiJ2ZWN0b3ItY2VsbCIsInJlbGF5X3VybCI6Imh0dHBzOi8vcmVsYXkuZXhhbXBsZS5jb20iLCJyZXNvdXJjZV9wdWJsaWNfa2V5X2I2NCI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU90cXhYV1ls.YV9GYzF4WURXejhFRkVUbEV2N1IzV1RVdW5WWmZTRGpadkZVYlN5UXFENjZ1Z0ZaVUpubDhfLTcwemhNZEpUZVoxbjkxZVplLXVuTVp3IiwicXVybF91c2VyX3B1YmxpY19rZXlfYjY0IjoiVjl0TE5aOGpybDRVYms0bEVnVm5CSElsQmpTTUZRd1VkVDBNa3owRTFDRSJ9.eyJxdXJsX3VzZXJfcHJpdmF0ZV9rZXlfYjY0IjoiQ0FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNVayJ9.371yUGZZJ-6pFSpKxK29GWGpsT299PtAt8P0Khp7qvgXSsTlM4w6yhOnDp2o4brzBIw0nrthRRTmfmMIhGrDMQ",
-      "expect": "reject"
+      "expect": "reject",
+      "reject_class": "commitment_mismatch"
     }
   ],
   "format_rejects": [
     {
       "name": "missing_commitment",
-      "short_link": "https://qurl.link/#s1."
+      "short_link": "https://qurl.link/#s1.",
+      "expect": "reject",
+      "reject_class": "format"
     },
     {
       "name": "padded",
-      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc="
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc=",
+      "expect": "reject",
+      "reject_class": "format"
     },
     {
       "name": "noncanonical_bits",
-      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxB"
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxB",
+      "expect": "reject",
+      "reject_class": "format"
     },
     {
       "name": "unsupported_version",
-      "short_link": "https://qurl.link/#s2.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc"
+      "short_link": "https://qurl.link/#s2.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "different_origin",
+      "short_link": "https://other.example.test/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "too_short",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMx",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "too_long",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxcA",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "standard_plus",
+      "short_link": "https://qurl.link/#s1.+kUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "standard_slash",
+      "short_link": "https://qurl.link/#s1./kUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "uppercase_version",
+      "short_link": "https://qurl.link/#S1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "trailing_space",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc ",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "percent_encoded",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMx%63",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "http_origin",
+      "short_link": "http://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "path",
+      "short_link": "https://qurl.link/path#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "query",
+      "short_link": "https://qurl.link/?q=1#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "port",
+      "short_link": "https://qurl.link:443/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
     }
   ]
 }

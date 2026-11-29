@@ -5,7 +5,6 @@ function load(name) {
   return JSON.parse(fs.readFileSync(path.join(__dirname, "vectors", name), "utf8"));
 }
 module.exports = {
-  shortLinkV1Vectors: () => load("short_link_v1_vectors.json"),
   qv2Vectors: () => load("qv2_conformance_vectors.json"),
   issuerSignatureVectors: () => load("issuer_signature_vectors.json"),
   relayKnockVectors: () => load("relay_knock_golden.json"),
@@ -22,4 +21,5 @@ module.exports = {
   cridLinkKnockV1Vectors: () => load("crid_link_knock_v1_vectors.json"),
   targetPathV1Vectors: () => load("target_path_v1_vectors.json"),
   privateUploadV1Vectors: () => load("private_upload_v1_vectors.json"),
+  shortLinkV1Vectors: () => load("short_link_v1_vectors.json"),
 };

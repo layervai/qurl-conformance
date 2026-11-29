@@ -1,55 +1,59 @@
 package conformance
 
 import (
-	"crypto/sha256"
-	"encoding/base64"
-	"encoding/json"
-	"strings"
+	"bytes"
 	"testing"
 )
 
 func TestShortLinkV1Commitments(t *testing.T) {
-	var vectors struct {
-		Cases []struct {
-			Name        string `json:"name"`
-			Original    string `json:"original_link"`
-			Fingerprint string `json:"fingerprint"`
-			Short       string `json:"short_link"`
-			Length      int    `json:"short_link_length"`
-		} `json:"commitment_cases"`
-		Rejects []struct {
-			Name        string `json:"name"`
-			Original    string `json:"original_link"`
-			Fingerprint string `json:"fingerprint"`
-		} `json:"substitution_cases"`
-		FormatRejects []struct {
-			Name  string `json:"name"`
-			Short string `json:"short_link"`
-		} `json:"format_rejects"`
-	}
-	if err := json.Unmarshal(ShortLinkV1Vectors(), &vectors); err != nil {
+	v, err := ShortLinkV1()
+	if err != nil {
 		t.Fatal(err)
 	}
-	hash := func(original string) string {
-		sum := sha256.Sum256([]byte("NHP-QURL-SHORT-V1\x00" + original))
-		return base64.RawURLEncoding.EncodeToString(sum[:])
+	q, err := ParseConformanceFile(QV2Vectors())
+	if err != nil {
+		t.Fatal(err)
 	}
-	for _, c := range vectors.Cases {
-		if hash(c.Original) != c.Fingerprint || c.Short != "https://qurl.link/#s1."+c.Fingerprint || len(c.Short) != c.Length || c.Length != 65 {
-			t.Fatalf("changed commitment: %s", c.Name)
+	var frozen string
+	for _, c := range q.Classes["transport"].Vectors {
+		if c.Name == "accept_valid_qv2_round_trip" {
+			frozen = "https://qurl.link/#" + c.TransportFragment
 		}
 	}
-	for _, c := range vectors.Rejects {
-		if hash(c.Original) == c.Fingerprint {
-			t.Fatalf("accepted substitution: %s", c.Name)
+	if frozen == "" {
+		t.Fatal("missing frozen transport")
+	}
+	found := false
+	for _, c := range v.CommitmentCases {
+		if c.Name == "committed_transport" {
+			found = true
+			if c.Original != frozen {
+				t.Fatal("committed transport drift")
+			}
 		}
 	}
-	for _, c := range vectors.FormatRejects {
-		const prefix = "https://qurl.link/#s1."
-		id, ok := strings.CutPrefix(c.Short, prefix)
-		raw, err := base64.RawURLEncoding.Strict().DecodeString(id)
-		if ok && len(id) == 43 && err == nil && len(raw) == 32 && base64.RawURLEncoding.EncodeToString(raw) == id {
-			t.Fatalf("valid format rejection: %s", c.Name)
+	if !found {
+		t.Fatal("missing committed transport")
+	}
+}
+
+func TestShortLinkV1ParserFailsClosed(t *testing.T) {
+	for _, mutation := range []struct{ old, new string }{
+		{`"schema_version": 1`, `"schema_version": 2`},
+		{`"separator_byte": 0`, `"separator_byte": 1`},
+		{`"format_prefix": "s1."`, `"format_prefix": "s2."`},
+		{`"hash": "SHA-256"`, `"hash": "SHA-1"`},
+		{`"encoding": "base64url_unpadded"`, `"encoding": "base64"`},
+		{`"domain_separation_prefix": "NHP-QURL-SHORT-V1"`, `"domain_separation_prefix": "other"`},
+		{`"expect": "reject"`, `"expect": "accept"`},
+		{`"artifact":`, `"unknown":`},
+	} {
+		body := bytes.Replace(ShortLinkV1Vectors(), []byte(mutation.old), []byte(mutation.new), 1)
+		if bytes.Equal(body, ShortLinkV1Vectors()) {
+			t.Fatal("mutation did not apply")
+		}
+		if _, err := ParseShortLinkV1File(body); err == nil {
+			t.Fatalf("accepted %s", mutation.new)
 		}
 	}
 }
