@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "domain_separation_prefix": "NHP-QURL-SHORT-V1",
+  "separator_byte": 0,
+  "format_prefix": "s1.",
+  "hash": "SHA-256",
+  "encoding": "base64url_unpadded",
+  "description": "Commit to exact UTF-8 original URL bytes. Matching a commitment is not signature verification or admission. The committed_transport case reuses frozen transport bytes; the synthetic case tests hashing only.",
+  "commitment_cases": [
+    {
+      "name": "committed_transport",
+      "original_link": "https://qurl.link/#qv2t1.3.1.1.eyJ2IjoyLCJpc3MiOiJxdXJsLXNlcnZpY2UiLCJraWQiOiJxdXJsLWlzc3Vlci12ZWN0b3Ita2V5LWRvLW5vdC10cnVzdCIsImlhdCI6MTc4MTkxMDAwMCwibmJmIjoxNzgxOTEwMDAwLCJleHAiOjE3ODE5MTAzMDAsImp0aSI6InF1cmxfMDFKVkVDVE9SRklYVFVSRTAwMDAiLCJjZWxsX3B1YmxpY19rZXlfYjY0Ijoi.UkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUSIsImNlbGxfaWQiOiJ2ZWN0b3ItY2VsbCIsInJlbGF5X3VybCI6Imh0dHBzOi8vcmVsYXkuZXhhbXBsZS5jb20iLCJyZXNvdXJjZV9wdWJsaWNfa2V5X2I2NCI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU90cXhYV1ls.YV9GYzF4WURXejhFRkVUbEV2N1IzV1RVdW5WWmZTRGpadkZVYlN5UXFENjZ1Z0ZaVUpubDhfLTcwemhNZEpUZVoxbjkxZVplLXVuTVp3IiwicXVybF91c2VyX3B1YmxpY19rZXlfYjY0IjoiVjl0TE5aOGpybDRVYms0bEVnVm5CSElsQmpTTUZRd1VkVDBNa3owRTFDRSJ9.eyJxdXJsX3VzZXJfcHJpdmF0ZV9rZXlfYjY0IjoiQ0FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNVayJ9.371yUGZZJ-6pFSpKxK29GWGpsT299PtAt8P0Khp7qvgXSsTlM4w6yhOnDp2o4brzBIw0nrthRRTmfmMIhGrDMQ",
+      "fingerprint": "gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "short_link_length": 65
+    },
+    {
+      "name": "hash_only_synthetic_bytes",
+      "original_link": "https://qurl.link/#qv2t1.1.1.1.YQ.Yg.Yw",
+      "fingerprint": "HjzQ4YUb4dPBxs6pSqqdOwlnnQH5YlAAJEBRiQqmzho",
+      "short_link": "https://qurl.link/#s1.HjzQ4YUb4dPBxs6pSqqdOwlnnQH5YlAAJEBRiQqmzho",
+      "short_link_length": 65
+    }
+  ],
+  "substitution_cases": [
+    {
+      "name": "changed_original",
+      "fingerprint": "gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "original_link": "https://qurl.link/#qv2t1.3.1.1.eyJ2IjoyLCJpc3MiOiJxdXJsLXNlcnZpY2UiLCJraWQiOiJxdXJsLWlzc3Vlci12ZWN0b3Ita2V5LWRvLW5vdC10cnVzdCIsImlhdCI6MTc4MTkxMDAwMCwibmJmIjoxNzgxOTEwMDAwLCJleHAiOjE3ODE5MTAzMDAsImp0aSI6InF1cmxfMDFKVkVDVE9SRklYVFVSRTAwMDAiLCJjZWxsX3B1YmxpY19rZXlfYjY0Ijoi.UkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUSIsImNlbGxfaWQiOiJ2ZWN0b3ItY2VsbCIsInJlbGF5X3VybCI6Imh0dHBzOi8vcmVsYXkuZXhhbXBsZS5jb20iLCJyZXNvdXJjZV9wdWJsaWNfa2V5X2I2NCI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU90cXhYV1ls.YV9GYzF4WURXejhFRkVUbEV2N1IzV1RVdW5WWmZTRGpadkZVYlN5UXFENjZ1Z0ZaVUpubDhfLTcwemhNZEpUZVoxbjkxZVplLXVuTVp3IiwicXVybF91c2VyX3B1YmxpY19rZXlfYjY0IjoiVjl0TE5aOGpybDRVYms0bEVnVm5CSElsQmpTTUZRd1VkVDBNa3owRTFDRSJ9.eyJxdXJsX3VzZXJfcHJpdmF0ZV9rZXlfYjY0IjoiQ0FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNVayJ9.371yUGZZJ-6pFSpKxK29GWGpsT299PtAt8P0Khp7qvgXSsTlM4w6yhOnDp2o4brzBIw0nrthRRTmfmMIhGrDMQx",
+      "expect": "reject"
+    },
+    {
+      "name": "changed_origin",
+      "fingerprint": "gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "original_link": "https://other.example.test/#qv2t1.3.1.1.eyJ2IjoyLCJpc3MiOiJxdXJsLXNlcnZpY2UiLCJraWQiOiJxdXJsLWlzc3Vlci12ZWN0b3Ita2V5LWRvLW5vdC10cnVzdCIsImlhdCI6MTc4MTkxMDAwMCwibmJmIjoxNzgxOTEwMDAwLCJleHAiOjE3ODE5MTAzMDAsImp0aSI6InF1cmxfMDFKVkVDVE9SRklYVFVSRTAwMDAiLCJjZWxsX3B1YmxpY19rZXlfYjY0Ijoi.UkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUSIsImNlbGxfaWQiOiJ2ZWN0b3ItY2VsbCIsInJlbGF5X3VybCI6Imh0dHBzOi8vcmVsYXkuZXhhbXBsZS5jb20iLCJyZXNvdXJjZV9wdWJsaWNfa2V5X2I2NCI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU90cXhYV1ls.YV9GYzF4WURXejhFRkVUbEV2N1IzV1RVdW5WWmZTRGpadkZVYlN5UXFENjZ1Z0ZaVUpubDhfLTcwemhNZEpUZVoxbjkxZVplLXVuTVp3IiwicXVybF91c2VyX3B1YmxpY19rZXlfYjY0IjoiVjl0TE5aOGpybDRVYms0bEVnVm5CSElsQmpTTUZRd1VkVDBNa3owRTFDRSJ9.eyJxdXJsX3VzZXJfcHJpdmF0ZV9rZXlfYjY0IjoiQ0FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNRa0pDUWtKQ1FrSkNVayJ9.371yUGZZJ-6pFSpKxK29GWGpsT299PtAt8P0Khp7qvgXSsTlM4w6yhOnDp2o4brzBIw0nrthRRTmfmMIhGrDMQ",
+      "expect": "reject"
+    }
+  ],
+  "format_rejects": [
+    {
+      "name": "missing_commitment",
+      "short_link": "https://qurl.link/#s1."
+    },
+    {
+      "name": "padded",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc="
+    },
+    {
+      "name": "noncanonical_bits",
+      "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxB"
+    },
+    {
+      "name": "unsupported_version",
+      "short_link": "https://qurl.link/#s2.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc"
+    }
+  ]
+}

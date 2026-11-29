@@ -253,3 +253,6 @@ func TargetPathV1() (*TargetPathV1File, error) {
 func PrivateUploadV1() (*PrivateUploadV1File, error) {
 	return ParsePrivateUploadV1File(PrivateUploadV1Vectors())
 }
+
+// ShortLinkV1Vectors returns exact-URL commitment and rejection vectors.
+func ShortLinkV1Vectors() []byte { return mustReadVector("vectors/short_link_v1_vectors.json") }

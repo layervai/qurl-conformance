@@ -5,6 +5,7 @@ function load(name) {
   return JSON.parse(fs.readFileSync(path.join(__dirname, "vectors", name), "utf8"));
 }
 module.exports = {
+  shortLinkV1Vectors: () => load("short_link_v1_vectors.json"),
   qv2Vectors: () => load("qv2_conformance_vectors.json"),
   issuerSignatureVectors: () => load("issuer_signature_vectors.json"),
   relayKnockVectors: () => load("relay_knock_golden.json"),

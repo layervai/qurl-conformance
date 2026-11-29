@@ -2431,6 +2431,7 @@ func TestOpenKnownAndUnknown(t *testing.T) {
 		{cridLinkKnockV1Name, CRIDLinkKnockV1Vectors},
 		{targetPathV1Name, TargetPathV1Vectors},
 		{privateUploadV1Name, PrivateUploadV1Vectors},
+		{"vectors/short_link_v1_vectors.json", ShortLinkV1Vectors},
 	}
 	known := make(map[string]struct{}, len(files))
 	for _, file := range files {
