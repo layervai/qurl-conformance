@@ -133,6 +133,8 @@ trust.
 | `vectors/README_crid_link_knock_v1_vectors.md` | the two-step flow, request and ACK field tables, reply type rules, closed result and reject vocabularies, client obligations, and the display-only publisher rule |
 | `vectors/target_path_v1_vectors.json` | shared canonical qURL Connector target-path request grammar and exact wire values |
 | `vectors/README_target_path_v1_vectors.md` | target-path security boundary, reject classes, consumer algorithm, and SDK lockstep rule |
+| `vectors/short_link_v1_vectors.json` | full SHA-256 short-link commitments, exact byte rules, and substitution rejects |
+| `vectors/README_short_link_v1_vectors.md` | short-link format and verification requirements |
 | `vectors/private_upload_v1_vectors.json` | private upload and refresh application-signing contract with byte-exact goldens and rejects |
 | `vectors/README_private_upload_v1_vectors.md` | protected-authority binding, framing, canonical signatures, and consumer algorithm |
 | `vectors/README_qv2_conformance_vectors.md` | the schema, `reject_class` vocabulary, class-to-entry-point map, and the derived tamper case |
