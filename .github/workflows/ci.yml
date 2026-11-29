@@ -102,6 +102,7 @@ jobs:
             cridLinkKnockV1Vectors: 'crid_link_knock_v1_vectors.json',
             targetPathV1Vectors: 'target_path_v1_vectors.json',
             privateUploadV1Vectors: 'private_upload_v1_vectors.json',
+            shortLinkV1Vectors: 'short_link_v1_vectors.json',
           };
           assert.deepEqual(Object.keys(c).sort(), Object.keys(files).sort());
           assert.deepEqual(
@@ -835,6 +836,7 @@ jobs:
               'crid_link_knock_v1_vectors': 'crid_link_knock_v1_vectors.json',
               'target_path_v1_vectors': 'target_path_v1_vectors.json',
               'private_upload_v1_vectors': 'private_upload_v1_vectors.json',
+              'short_link_v1_vectors': 'short_link_v1_vectors.json',
           }
           assert {
               name for name, value in vars(q).items()
