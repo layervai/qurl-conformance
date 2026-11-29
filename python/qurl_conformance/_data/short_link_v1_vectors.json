@@ -21,6 +21,13 @@
       "fingerprint": "HjzQ4YUb4dPBxs6pSqqdOwlnnQH5YlAAJEBRiQqmzho",
       "short_link": "https://qurl.link/#s1.HjzQ4YUb4dPBxs6pSqqdOwlnnQH5YlAAJEBRiQqmzho",
       "short_link_length": 65
+    },
+    {
+      "name": "hash_only_url_alphabet",
+      "original_link": "https://qurl.link/#qv2t1.1.1.1.YQ.Yg.Yw4",
+      "fingerprint": "C5IhlsOvDncvDng9nc2JyNaMrlqPk5Y-y_AJaiNdEhk",
+      "short_link": "https://qurl.link/#s1.C5IhlsOvDncvDng9nc2JyNaMrlqPk5Y-y_AJaiNdEhk",
+      "short_link_length": 65
     }
   ],
   "substitution_cases": [
@@ -139,6 +146,36 @@
     {
       "name": "embedded_newline",
       "short_link": "https://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU\n0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "missing_slash",
+      "short_link": "https://qurl.link#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "uppercase_host",
+      "short_link": "https://QURL.LINK/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "uppercase_scheme",
+      "short_link": "HTTPS://qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "trailing_dot_host",
+      "short_link": "https://qurl.link./#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
+      "expect": "reject",
+      "reject_class": "format"
+    },
+    {
+      "name": "userinfo",
+      "short_link": "https://user@qurl.link/#s1.gkUsgbEMzHjqL2cAgrQU0PbI8T9dq9aHyHfUhrakMxc",
       "expect": "reject",
       "reject_class": "format"
     }

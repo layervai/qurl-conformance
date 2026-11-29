@@ -2,6 +2,7 @@ package conformance
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 )
 
@@ -23,14 +24,19 @@ func TestShortLinkV1Commitments(t *testing.T) {
 	if frozen == "" {
 		t.Fatal("missing frozen transport")
 	}
+	alphabet := false
 	found := false
 	for _, c := range v.CommitmentCases {
+		alphabet = alphabet || (strings.Contains(c.Fingerprint, "-") && strings.Contains(c.Fingerprint, "_"))
 		if c.Name == "committed_transport" {
 			found = true
 			if c.Original != frozen {
 				t.Fatal("committed transport drift")
 			}
 		}
+	}
+	if !alphabet {
+		t.Fatal("missing URL-safe alphabet coverage")
 	}
 	if !found {
 		t.Fatal("missing committed transport")
