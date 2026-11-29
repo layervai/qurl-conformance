@@ -1,6 +1,15 @@
 # qURL conformance vectors
 
-**Prove your qURL SDK or verifier handles the protocol exactly right, in any language.**
+[qURL by LayerV](https://layerv.ai/qurl/) gives developers and AI agents a
+new way to share localhost apps, private APIs, and files: access links with
+cryptographic resource identity and signed, expiring grants. Powered by
+[OpenNHP](https://github.com/OpenNHP/opennhp), qURL keeps protected apps invisible
+by default: when the origin stays private and old public routes are closed,
+there is no public app port for scanners to discover or probe. Access is
+authorized before the subscriber connects to the app. A stable CRID identifies
+the resource; permission to enter is granted separately.
+
+**Build against the qURL wire contracts, in any language.**
 This repository publishes the language-neutral test vectors that qURL
 implementations run against: CRIDs, signed qURL links, the NHP handshake,
 agent admission, session control, Connector target paths, and private uploads.
@@ -8,14 +17,14 @@ Each case gives an input and the accept or reject result your code must
 produce. The same bytes ship as a Go module, an npm package, and a Python
 package, so every language tests against one source of truth.
 
-## What you can do in two minutes
+## Start testing your implementation
 
 | You want to… | How |
 | --- | --- |
 | Test a Go implementation | `go get github.com/layervai/qurl-conformance`, then `conformance.ConformanceVectors()` |
-| Test a TypeScript or JavaScript implementation | `npm install @layervai/qurl-conformance`, then `qv2Vectors()` |
-| Test a Python implementation | `pip install qurl-conformance`, then `qurl_conformance.qv2_vectors()` |
-| Check CRID derivation and validation | `conformance.CRIDV1()` / `crid_v1_vectors.json` |
+| Test a TypeScript or JavaScript implementation | `npm install @layervai/qurl-conformance`, then `qv2Vectors()`; [strict parsing requirements](#using-it-from-another-language) |
+| Test a Python implementation | `pip install qurl-conformance`, then `qurl_conformance.qv2_vectors()`; [strict parsing requirements](#using-it-from-another-language) |
+| Check CRID derivation and validation | [CRID v1 vectors and consumer contract](vectors/README_crid_v1_vectors.md) |
 | Use another language | Copy the JSON from [`vectors/`](vectors/) byte for byte ([how](#using-it-from-another-language)) |
 
 Quickest start (Go):
@@ -31,13 +40,13 @@ cf, err := conformance.ConformanceVectors() // strict-parsed qURL v2 verify-path
 ### For AI agents and tools
 
 - Packages: Go `github.com/layervai/qurl-conformance` · npm `@layervai/qurl-conformance` ·
-  PyPI `qurl-conformance` (import `qurl_conformance`). All three release together under one version.
+  PyPI `qurl-conformance` (import `qurl_conformance`). npm and Python share a linked version; Go matches on vector changes and can advance separately on root-only changes.
 - Artifacts: JSON files under `vectors/`, each with its own `artifact` id; the
   matching `vectors/README_*.md` defines its schema, reject vocabulary, and consumer algorithm.
 - Core flow: pick the artifact for the operation → load it strictly → run your
   real parser, signer, or verifier on every case → assert the outcome and, where
   required, the `reject_class`.
-- Loaders fail on a malformed or unexpected artifact. Treat a missing fixture as a failure, not a skip.
+- Go loaders strictly validate their artifacts. npm and Python accessors return parsed JSON; consumers must enforce strict parsing and the artifact contract. Treat a missing fixture as a failure, not a skip.
 - qURL v2 verification needs both `qv2_conformance_vectors.json` and `issuer_signature_vectors.json`.
 - More: [layout](#layout) · [scope](#scope) · [releases](#releases) ·
   [LayerV SDKs](https://layerv.ai/sdk/) · [qURL CLI](https://github.com/layervai/qurl-integrations) ·
@@ -63,7 +72,7 @@ An application team using an existing SDK should also test its live recipient
 flow, app login, expiry, and origin availability. Those deployment checks are
 separate from this repository's wire-contract fixtures.
 
-## Conformance and sharing questions
+## Conformance questions
 
 ### Does passing a loader smoke test prove my SDK is conformant?
 
@@ -492,8 +501,9 @@ repository's tests — see [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 ## Releases
 
 Versioning is automated with [Release Please](https://github.com/googleapis/release-please)
-in manifest mode: the Go module, the npm package, and the Python package are
-released together under one linked version (see `release-please-config.json`).
+in manifest mode. npm and Python share one linked version. The Go module matches
+them on vector changes, but can advance separately on root-only changes
+(see `release-please-config.json`).
 Merging the release PR tags the repo, which is what releases the Go module.
 
 The release workflow also publishes npm and PyPI packages automatically when
